@@ -1,0 +1,13 @@
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.ipynb_checkpoints/
+data/raw/*
+!data/raw/.gitkeep
+Sol/results/
+Sol/models/
+Sol/cache/
+*.joblib
+*.npy
+*.npz
