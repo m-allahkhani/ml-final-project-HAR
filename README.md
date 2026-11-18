@@ -8,24 +8,30 @@ activities. It emphasizes sound experimental design: windowing within
 participant/activity segments, participant-disjoint train/validation/test
 partitions, interpretable features, and macro-F1 alongside accuracy.
 
-The project is organized as eight stages:
+The project is organized as seven stages plus one bonus stage:
 
-1. Dataset exploration, windowing and a fixed reference baseline.
+1. Dataset exploration, windowing, the subject-wise split and two simple baselines.
 2. Feature engineering, correlation, covariance and PCA.
 3. Gaussian generative models and Bayesian classification.
-4. Logistic regression and RBF-SVM.
+4. Logistic regression and the decision boundary.
 5. Gaussian mixture models, EM and BIC.
-6. Markov chains and hidden Markov models.
-7. Viterbi decoding and sequence-level evaluation.
-8. 1D-CNN and final comparison of the approaches.
+6. Sequences: Markov chain, forward, smoothing and Viterbi.
+7. A 1-D CNN on raw windows, with the architecture given in the assignment.
+8. Bonus: mobile deployment of the trained model.
 
-Only the stages listed below are included in this release. Later stages will be
-added after their student notebooks and shared interfaces are prepared.
+The release contains the stages listed below. Reference implementations of the
+models themselves are not published; you write them as the assignments require.
 
 ## Released stages
 
 - PT1
 - PT2
+- PT3
+- PT4
+- PT5
+- PT6
+- PT7
+- PT8
 
 ## Dashboard
 
@@ -39,6 +45,7 @@ models whenever a visitor opens the app.
 
 - Sol/notebooks/PTn/PTn_student.ipynb
 - Sol/assignments/PTn_assignment.md
+- Sol/assignments/FAQ.md (dataset counts, setup questions)
 - Sol/src/har/: shared data, feature, split and plotting utilities
 - Sol/configs/split_v1.json: frozen subject-wise split
 - data/raw/: location for the WISDM raw file (not included)
@@ -65,3 +72,4 @@ participant-level recordings to GitHub.
 - Report accuracy, macro-F1, per-class metrics and confusion matrices.
 - Distinguish independent window classification from temporal decoding.
 - Complete TODO cells and answer the analytical questions.
+- The bonus stage (PT8) is optional and earns extra credit only.
