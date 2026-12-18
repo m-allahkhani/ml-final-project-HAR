@@ -73,6 +73,65 @@ def detect_timestamp_unit(timestamps: np.ndarray) -> tuple[str, float]:
     best = min(candidates, key=lambda item: abs(np.log10(max(reference * item[1], 1e-12) / target)))
     return best
 
+def load_raw_wisdm(path: str | Path | None = None) -> pd.DataFrame:
+    """Load the raw ``WISDM_ar_v1.1_raw.txt`` file without dropping anything.
+
+    Every whitespace-separated token becomes one row, in the original file
+    order.  Malformed records are kept and flagged with the ``n_fields``,
+    ``has_numeric_fields``, ``is_known_activity`` and ``is_valid`` columns so
+    they can be inspected by the caller.
+    """
+    path = Path(path) if path is not None else DATA_PATH
+    if not path.exists():
+        raise FileNotFoundError(
+            f"{path} not found. Download WISDM_ar_v1.1_raw.txt from the official "
+            "WISDM page and place it under data/raw/."
+        )
+
+    text = path.read_text(encoding="utf-8", errors="replace")
+    tokens = pd.Series(text.split(), dtype="object")
+    tokens = tokens.str.rstrip(";")           # z-field has a trailing ';'
+    n_fields = (tokens.str.count(",") + 1).to_numpy()
+
+    parts = tokens.str.split(",", expand=True, n=len(COLUMNS) - 1)
+    for i in range(parts.shape[1], len(COLUMNS)):
+        parts[i] = pd.NA
+    parts = parts.iloc[:, :len(COLUMNS)]
+    parts.columns = COLUMNS
+
+    frame = pd.DataFrame({
+        "user_id":      parts["user_id"].astype("string").str.strip(),
+        "activity_key": parts["activity"].astype("string").str.strip().str.lower(),
+        "timestamp":    pd.to_numeric(parts["timestamp"], errors="coerce"),
+        "x":            pd.to_numeric(parts["x"], errors="coerce"),
+        "y":            pd.to_numeric(parts["y"], errors="coerce"),
+        "z":            pd.to_numeric(parts["z"], errors="coerce"),
+    })
+
+    # Human-readable activity label (NA where activity_key is not in ACTIVITY_MAP)
+    frame["activity"] = frame["activity_key"].map(ACTIVITY_MAP)
+
+    # *** This is the line that used to KeyError.  Map from activity_key,
+    #     which is guaranteed to exist, and use the nullable Int8 dtype so
+    #     unresolved codes stay as pd.NA instead of crashing. ***
+    frame["activity_code"] = frame["activity"].map(CLASS_INDEX).astype("Int8")
+
+    # ---- per-row diagnostics (nothing is dropped) ----
+    frame["n_fields"] = n_fields
+    frame["has_numeric_fields"] = (
+        frame[["timestamp", "x", "y", "z"]].notna().all(axis=1)
+    )
+    frame["is_known_activity"] = frame["activity"].notna()
+    frame["is_valid"] = (
+        (frame["n_fields"] == len(COLUMNS))
+        & frame["has_numeric_fields"]
+        & frame["is_known_activity"]
+    )
+
+    frame["user_id"] = frame["user_id"].astype(str)
+    frame.attrs["n_raw_tokens"] = int(len(tokens))
+    return frame
+
 
 def load_wisdm(path: str | Path | None = None) -> pd.DataFrame:
     """Load the raw ``WISDM_ar_v1.1_raw.txt`` file.

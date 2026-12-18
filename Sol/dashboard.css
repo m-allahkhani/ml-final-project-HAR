@@ -1,0 +1,91 @@
+/* Dashboard styles. System fonts only (no Google Fonts / CDN), so the page works inside Iran. */
+html, body { margin: 0; padding: 0; }
+#app {
+  --butter: #FFE9B7; --sky: #CAE1E9; --blush: #FFD8E5;
+  min-height: 100vh; box-sizing: border-box;
+  background: var(--bg); color: var(--text);
+  font-family: "Segoe UI", Tahoma, Vazirmatn, system-ui, -apple-system, Arial, sans-serif;
+  font-size: 17px; line-height: 1.5; padding: 1.4rem 2rem 2.5rem;
+}
+#app * { box-sizing: border-box; }
+#app .wrap { max-width: 1800px; margin: 0 auto; }
+#app h1, #app h2, #app h3, #app h4 { color: var(--text); margin: 0; }
+#app h3 { font-size: 1.15rem; margin: 1.6rem 0 .5rem; }
+#app p, #app li, #app label { color: var(--text); }
+#app .muted { color: var(--muted); font-size: .92rem; }
+#app [hidden] { display: none !important; }
+
+/* hero banner + pills */
+.hero { position: relative; overflow: hidden; background: var(--hero); border: 1px solid var(--line);
+  border-radius: 22px; padding: 1.2rem 1.6rem; margin-bottom: 1rem; box-shadow: 0 8px 24px var(--shadow); }
+.hero::before { content: ""; position: absolute; left: 0; top: 0; right: 0; height: 5px;
+  background: linear-gradient(90deg, var(--butter), var(--blush), var(--sky)); }
+.hero-row { display: flex; justify-content: space-between; align-items: center; gap: 1rem; flex-wrap: wrap; }
+.hero h1 { font-size: 1.8rem; }
+.hero p { margin: .2rem 0 0; opacity: .75; }
+.pills { display: flex; gap: .6rem; flex-wrap: wrap; align-items: center; }
+.pill { background: var(--surface); color: var(--text); border: 1px solid var(--line);
+  border-radius: 999px; padding: .35rem 1rem; font-weight: 600; font-size: .9rem; white-space: nowrap; }
+.pill i { display: inline-block; width: .65rem; height: .65rem; border-radius: 50%; margin-right: .5rem; }
+.seg { display: inline-flex; border: 1px solid var(--line); border-radius: 999px; overflow: hidden; background: var(--surface); }
+.seg button { border: 0; background: transparent; color: var(--muted); padding: .35rem .9rem; font: inherit;
+  font-size: .9rem; font-weight: 600; cursor: pointer; }
+.seg button.on { background: var(--accent); color: var(--on-accent); }
+
+/* tabs */
+.tabs { display: flex; flex-wrap: wrap; gap: .2rem; border-bottom: 1px solid var(--line); margin-bottom: 1rem; }
+.tabs button { background: transparent; color: var(--muted); font: inherit; font-weight: 600; font-size: 1.02rem;
+  border: 0; border-bottom: 3px solid transparent; border-radius: 14px 14px 0 0; padding: .6rem 1.2rem; cursor: pointer; }
+.tabs button:hover { color: var(--text); }
+.tabs button.on { background: var(--accent-soft); color: var(--text); border-bottom-color: var(--accent); }
+
+/* controls */
+.ctls { display: flex; flex-wrap: wrap; gap: 1rem 1.2rem; align-items: flex-end; margin: .2rem 0 .8rem; }
+.ctl { display: flex; flex-direction: column; gap: .25rem; min-width: 180px; }
+.ctl > span { font-size: .85rem; color: var(--muted); font-weight: 600; }
+.ctl select, .ctl input[type=number] { background: var(--input); color: var(--text); border: 1px solid var(--line);
+  border-radius: 12px; padding: .5rem .7rem; font: inherit; font-size: .95rem; }
+.ctl input[type=range] { accent-color: var(--accent); width: 100%; min-width: 220px; }
+.ctl.wide { flex: 1 1 320px; }
+.chips { display: flex; flex-wrap: wrap; gap: .4rem; align-items: center; }
+.chip { display: inline-flex; align-items: center; gap: .35rem; background: var(--input); border: 1px solid var(--line);
+  border-radius: 999px; padding: .2rem .75rem; font-size: .9rem; cursor: pointer; user-select: none; }
+.chip input { accent-color: var(--accent); margin: 0; }
+.chip.on { background: var(--accent); color: var(--on-accent); border-color: transparent; }
+.chip.on span { color: var(--on-accent); }
+.btn { background: var(--input); color: var(--text); border: 1px solid var(--line); border-radius: 999px;
+  padding: .2rem .75rem; font: inherit; font-size: .85rem; cursor: pointer; }
+.btn:hover { background: var(--accent-soft); }
+.note { background: var(--accent-soft); border: 1px solid var(--line); border-radius: 14px; padding: .6rem 1rem;
+  margin: .4rem 0 .8rem; font-size: .95rem; }
+.warn { background: var(--butter); color: #3A3550; border-radius: 14px; padding: .6rem 1rem; margin: .4rem 0 .8rem; font-size: .95rem; }
+.warn * { color: #3A3550; }
+
+/* chart cards */
+.chart { background: var(--surface); border: 1px solid var(--line); border-radius: 20px; padding: .6rem;
+  box-shadow: 0 6px 18px var(--shadow); margin-bottom: .6rem; min-height: 120px; overflow: hidden; }
+#app .chart { box-sizing: content-box; }  /* height set from JS = plot height, padding added outside */
+.grid2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(460px, 100%), 1fr)); gap: 1rem; }
+.grid2 > * { min-width: 0; }
+
+/* tables */
+.pt-wrap { overflow-x: auto; border: 1px solid var(--line); border-radius: 18px; background: var(--surface);
+  box-shadow: 0 6px 18px var(--shadow); margin: .3rem .3rem 1.2rem; }
+table.pt { width: 100%; border-collapse: separate; border-spacing: 0; color: var(--text);
+  font-size: clamp(.9rem, 1.05vw, 1.05rem); font-variant-numeric: tabular-nums; }
+table.pt th, table.pt td { padding: .8rem 1rem; text-align: right; white-space: nowrap; border-bottom: 1px solid var(--line); }
+table.pt thead th { background: var(--accent-soft); color: var(--text); font-weight: 700; }
+table.pt thead tr:first-child th { border-bottom: none; }
+table.pt thead tr:first-child th.grp { text-align: center; border-bottom: 3px solid var(--c); }
+table.pt .gs { border-left: 1px solid var(--line); }
+table.pt thead th.rl, table.pt tbody th.rl { text-align: left; position: sticky; left: 0; }
+table.pt tbody th.rl { background: var(--surface); color: var(--text); font-weight: 700; }
+table.pt tbody tr:nth-child(even) td, table.pt tbody tr:nth-child(even) th.rl { background: var(--zebra); }
+table.pt tbody tr:hover td, table.pt tbody tr:hover th.rl { background: var(--accent-soft); }
+table.pt tbody tr:last-child td, table.pt tbody tr:last-child th { border-bottom: none; }
+table.pt td.best { background: var(--butter) !important; color: #3A3550; font-weight: 700; }
+table.pt tr.avg td, table.pt tr.avg th.rl { background: var(--accent-soft) !important; font-weight: 600; }
+table.pt td.c { text-align: center; }
+
+.foot { margin-top: 2rem; color: var(--muted); font-size: .85rem; text-align: center; }
+@media (max-width: 700px) { #app { padding: 1rem; } .hero h1 { font-size: 1.4rem; } }

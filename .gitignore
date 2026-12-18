@@ -1,13 +1,4 @@
-__pycache__/
-*.py[cod]
-.venv/
-venv/
-.ipynb_checkpoints/
-data/raw/*
-!data/raw/.gitkeep
-Sol/results/
-Sol/models/
-Sol/cache/
-*.joblib
-*.npy
-*.npz
+/.venv
+Sol/4051337016.zip
+/Sol/__pycache__
+/Sol/src/har/__pycache__
